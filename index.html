@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spider-Man 3D Live Wallpaper</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D WebGL Canvas Container -->
+  <div id="scene-container"></div>
+
+  <!-- 2D Glass Overlay for Screen-Lens Webs (Startup / Shutdown / Clicks) -->
+  <canvas id="web-overlay"></canvas>
+
+  <!-- Error / Status banner (hidden unless needed) -->
+  <div id="status-banner" style="display:none;position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:99;background:rgba(180,20,40,0.92);color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,0.5);"></div>
+
+  <!-- Subtle auto-hiding HUD -->
+  <div id="hud" class="hud">
+    <div class="hud-title">
+      <span class="spider-dot"></span>
+      <span>SPIDER-MAN 3D LIVE</span>
+    </div>
+    <div class="hud-controls">
+      <button id="btn-startup" title="Açılış animasyonu (S)">Açılış Ağı (S)</button>
+      <button id="btn-shutdown" title="Kapanış animasyonu (E)">Kapanış Ağı (E)</button>
+      <button id="btn-theme" title="Atmosferi değiştir (T)">Tema: Gün Batımı</button>
+      <button id="btn-suit" title="Kostüm değiştir (K)">Kostüm: Klasik</button>
+      <button id="btn-cam" title="Kamera açısı (V)">Kamera: Sinematik</button>
+      <button id="btn-fx" title="Sinematik efektler (B)">Efekt: Açık</button>
+      <button id="btn-fullscreen" title="Tam ekran (F)">Tam Ekran</button>
+      <button id="btn-hide" title="Menüyü gizle (H)">Gizle</button>
+    </div>
+    <div class="hud-hint">Ekrana tıkla: Cama ağ atsın • Fareyi oynat: 3D kamera açısı • H: Menüyü aç/kapat</div>
+  </div>
+
+  <script>
+    function showBanner(msg) {
+      const el = document.getElementById('status-banner');
+      if (!el) return;
+      el.style.display = 'block';
+      el.textContent = 'Hata: ' + msg;
+    }
+    window.addEventListener('error', (e) => showBanner(e.message || 'Bilinmeyen betik hatası'));
+    window.addEventListener('unhandledrejection', (e) => showBanner(e.reason?.message || String(e.reason)));
+  </script>
+  <script type="module" src="wallpaper.js"></script>
+</body>
+</html>
